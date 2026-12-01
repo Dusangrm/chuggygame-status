@@ -1,0 +1,25 @@
+name: Public website health
+
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chuggygame-public-health
+  cancel-in-progress: false
+
+jobs:
+  public-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read the public monitoring script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check homepage and health endpoint
+        run: node scripts/check-health.mjs
